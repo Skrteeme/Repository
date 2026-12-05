@@ -10,14 +10,19 @@ public static class EventMapper
 {
     public static Event ToEntity(EventRequest request, Guid id)
     {
+        // К моменту вызова метода валидация уже пройдена (модель корректна), поэтому значения гарантированно есть.
+        var totalSeats = request.TotalSeats!.Value;
+
         return new Event
         {
             Id = id,
             Title = request.Title.Trim(),
             Description = request.Description,
-            // К моменту вызова метода валидация уже пройдена (модель корректна), поэтому значения гарантированно есть.
             StartAt = request.StartAt!.Value,
-            EndAt = request.EndAt!.Value
+            EndAt = request.EndAt!.Value,
+            TotalSeats = totalSeats,
+            // При создании все места свободны.
+            AvailableSeats = totalSeats
         };
     }
 
@@ -29,7 +34,9 @@ public static class EventMapper
             Title = entity.Title,
             Description = entity.Description,
             StartAt = entity.StartAt,
-            EndAt = entity.EndAt
+            EndAt = entity.EndAt,
+            TotalSeats = entity.TotalSeats,
+            AvailableSeats = entity.AvailableSeats
         };
     }
 }
