@@ -18,14 +18,14 @@ public class EventServiceTests
     public void Create_ValidRequest_ReturnsEventWithGeneratedId()
     {
         // Arrange
-        var request = EventServiceTestData.Request("Конференция", Base, Base.AddHours(8));
+        var request = EventServiceTestData.Request("Мероприятие", Base, Base.AddHours(8));
 
         // Act
         var created = _service.Create(request);
 
         // Assert
         Assert.NotEqual(Guid.Empty, created.Id);
-        Assert.Equal("Конференция", created.Title);
+        Assert.Equal("Мероприятие", created.Title);
         Assert.Equal(request.StartAt, created.StartAt);
         Assert.Equal(request.EndAt, created.EndAt);
     }
@@ -34,7 +34,7 @@ public class EventServiceTests
     public void Create_ValidRequest_SavesEventToStorage()
     {
         // Arrange
-        var request = EventServiceTestData.Request("Конференция", Base, Base.AddHours(8));
+        var request = EventServiceTestData.Request("Мероприятие", Base, Base.AddHours(8));
 
         // Act
         var created = _service.Create(request);
@@ -50,13 +50,13 @@ public class EventServiceTests
     public void Create_TitleWithSpaces_IsTrimmed()
     {
         // Arrange
-        var request = EventServiceTestData.Request("  Конференция  ", Base, Base.AddHours(8));
+        var request = EventServiceTestData.Request("  Мероприятие  ", Base, Base.AddHours(8));
 
         // Act
         var created = _service.Create(request);
 
         // Assert
-        Assert.Equal("Конференция", created.Title);
+        Assert.Equal("Мероприятие", created.Title);
     }
 
     [Theory]
@@ -75,7 +75,7 @@ public class EventServiceTests
     public void Create_EndAtBeforeStartAt_ThrowsValidationException()
     {
         // Arrange
-        var request = EventServiceTestData.Request("Конференция", Base, Base.AddHours(-1));
+        var request = EventServiceTestData.Request("Мероприятие", Base, Base.AddHours(-1));
 
         // Act & Assert
         Assert.Throws<ValidationException>(() => _service.Create(request));
@@ -85,7 +85,7 @@ public class EventServiceTests
     public void Create_EndAtEqualToStartAt_ThrowsValidationException()
     {
         // Arrange
-        var request = EventServiceTestData.Request("Конференция", Base, Base);
+        var request = EventServiceTestData.Request("Мероприятие", Base, Base);
 
         // Act & Assert
         Assert.Throws<ValidationException>(() => _service.Create(request));
@@ -121,7 +121,7 @@ public class EventServiceTests
     public void GetById_ExistingId_ReturnsEvent()
     {
         // Arrange
-        var created = EventServiceTestData.CreateEvent(_service, "Конференция", Base, Base.AddHours(8));
+        var created = EventServiceTestData.CreateEvent(_service, "Мероприятие", Base, Base.AddHours(8));
 
         // Act
         var found = _service.GetById(created.Id);
@@ -177,8 +177,8 @@ public class EventServiceTests
     public void Update_EndAtBeforeStartAt_ThrowsValidationException()
     {
         // Arrange
-        var created = EventServiceTestData.CreateEvent(_service, "Конференция", Base, Base.AddHours(1));
-        var request = EventServiceTestData.Request("Конференция", Base.AddHours(5), Base.AddHours(2));
+        var created = EventServiceTestData.CreateEvent(_service, "Мероприятие", Base, Base.AddHours(1));
+        var request = EventServiceTestData.Request("Мероприятие", Base.AddHours(5), Base.AddHours(2));
 
         // Act & Assert
         Assert.Throws<ValidationException>(() => _service.Update(created.Id, request));
@@ -188,7 +188,7 @@ public class EventServiceTests
     public void Delete_ExistingId_RemovesEvent()
     {
         // Arrange
-        var created = EventServiceTestData.CreateEvent(_service, "Конференция", Base, Base.AddHours(1));
+        var created = EventServiceTestData.CreateEvent(_service, "Мероприятие", Base, Base.AddHours(1));
 
         // Act
         var deleted = _service.Delete(created.Id);

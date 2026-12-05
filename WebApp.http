@@ -26,7 +26,7 @@ Content-Type: application/json
 
 {
   "title": "Мероприятие",
-  "description": "Описание мероприятия",
+  "description": "Описание",
   "startAt": "2026-01-15T10:00:00Z",
   "endAt": "2026-01-15T18:00:00Z"
 }
@@ -46,7 +46,7 @@ PUT {{WebApp_HostAddress}}/events/00000000-0000-0000-0000-000000000000
 Content-Type: application/json
 
 {
-  "title": "Мероприятие (обновлённая)",
+  "title": "Мероприятие (обновлённое)",
   "description": "Обновлённое описание",
   "startAt": "2026-01-16T10:00:00Z",
   "endAt": "2026-01-16T18:00:00Z"

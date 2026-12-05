@@ -1,4 +1,5 @@
 using System.Reflection;
+using EventApi.DataAccess;
 using EventApi.Middleware;
 using EventApi.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,14 @@ var builder = WebApplication.CreateBuilder(args);
 // EventService хранит данные в памяти приложения, поэтому используется Singleton:
 // один экземпляр на всё время жизни приложения.
 builder.Services.AddSingleton<IEventService, EventService>();
+
+// Хранилище броней в памяти — Singleton, чтобы данные были общими для
+// BookingService и фонового сервиса обработки.
+builder.Services.AddSingleton<InMemoryBookingStore>();
+builder.Services.AddSingleton<IBookingService, BookingService>();
+
+// Фоновый сервис, который переводит Pending-брони в Confirmed.
+builder.Services.AddHostedService<BookingProcessingService>();
 
 // Swagger (OpenAPI). Learn more at https://aka.ms/aspnet/openapi
 builder.Services.AddEndpointsApiExplorer();
@@ -57,7 +66,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.MapControllers();
 
