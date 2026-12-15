@@ -5,7 +5,7 @@ GET {{WebApp_HostAddress}}/events
 Accept: application/json
 
 ### Фильтрация по названию (регистронезависимое частичное совпадение)
-GET {{WebApp_HostAddress}}/events?title=конференция
+GET {{WebApp_HostAddress}}/events?title=Мероприятие
 Accept: application/json
 
 ### Фильтрация по датам: начало не раньше from, окончание не позже to
@@ -13,7 +13,7 @@ GET {{WebApp_HostAddress}}/events?from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:
 Accept: application/json
 
 ### Комбинированная фильтрация и пагинация
-GET {{WebApp_HostAddress}}/events?title=конференция&from=2026-01-01T00:00:00Z&to=2026-06-30T23:59:59Z&page=2&pageSize=5
+GET {{WebApp_HostAddress}}/events?title=Мероприятие&from=2026-01-01T00:00:00Z&to=2026-06-30T23:59:59Z&page=2&pageSize=5
 Accept: application/json
 
 ### Получить событие по id (пример — замените на реальный id из GET /events)
