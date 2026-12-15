@@ -66,6 +66,9 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+// В Development HTTPS-редирект отключаем, чтобы Swagger UI, открытый по HTTP,
+// выполнял запросы на тот же origin без кросс-доменного редиректа на HTTPS.
+// В остальных окружениях редирект на HTTPS сохраняется.
 if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();

@@ -23,7 +23,7 @@ public class EventFilter
     /// <summary>
     /// Поиск по названию: регистронезависимое частичное совпадение.
     /// </summary>
-    /// <example>конференция</example>
+    /// <example>мероприятие</example>
     public string? Title { get; set; }
 
     /// <summary>

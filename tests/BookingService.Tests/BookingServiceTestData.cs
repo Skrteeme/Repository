@@ -14,12 +14,13 @@ internal static class BookingServiceTestData
     /// </summary>
     public static readonly DateTime BaseDate = new(2026, 1, 1, 10, 0, 0, DateTimeKind.Utc);
 
-    public static EventRequest EventRequest(string title, DateTime startAt, DateTime endAt) =>
+    public static EventRequest EventRequest(string title, DateTime startAt, DateTime endAt, int totalSeats = 100) =>
         new()
         {
             Title = title,
             StartAt = startAt,
-            EndAt = endAt
+            EndAt = endAt,
+            TotalSeats = totalSeats
         };
 
     /// <summary>
@@ -34,11 +35,11 @@ internal static class BookingServiceTestData
     }
 
     /// <summary>
-    /// Создаёт событие и возвращает его идентификатор.
+    /// Создаёт событие с заданной ёмкостью и возвращает его идентификатор.
     /// </summary>
-    public static Guid CreateEvent(EventService eventService, string title = "Конференция")
+    public static Guid CreateEvent(EventService eventService, int totalSeats = 100, string title = "Конференция")
     {
-        var created = eventService.Create(EventRequest(title, BaseDate, BaseDate.AddHours(8)));
+        var created = eventService.Create(EventRequest(title, BaseDate, BaseDate.AddHours(8), totalSeats));
         return created.Id;
     }
 }

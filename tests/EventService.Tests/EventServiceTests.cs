@@ -92,6 +92,43 @@ public class EventServiceTests
     }
 
     [Fact]
+    public void Create_ValidRequest_SetsAvailableSeatsEqualToTotalSeats()
+    {
+        // Arrange
+        var request = EventServiceTestData.Request("Мероприятие", Base, Base.AddHours(8), totalSeats: 50);
+
+        // Act
+        var created = _service.Create(request);
+
+        // Assert
+        Assert.Equal(50, created.TotalSeats);
+        Assert.Equal(50, created.AvailableSeats);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Create_NonPositiveTotalSeats_ThrowsValidationException(int totalSeats)
+    {
+        // Arrange
+        var request = EventServiceTestData.Request("Мероприятие", Base, Base.AddHours(8), totalSeats);
+
+        // Act & Assert
+        Assert.Throws<ValidationException>(() => _service.Create(request));
+    }
+
+    [Fact]
+    public void Create_MissingTotalSeats_ThrowsValidationException()
+    {
+        // Arrange
+        var request = EventServiceTestData.Request("Мероприятие", Base, Base.AddHours(8));
+        request.TotalSeats = null;
+
+        // Act & Assert
+        Assert.Throws<ValidationException>(() => _service.Create(request));
+    }
+
+    [Fact]
     public void GetAll_WithoutFilters_ReturnsAllEvents()
     {
         // Arrange

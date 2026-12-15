@@ -94,6 +94,10 @@ public class ExceptionHandlingMiddleware
             StatusCodes.Status404NotFound,
             "Ресурс не найден",
             exception.Message),
+        NoAvailableSeatsException => (
+            StatusCodes.Status409Conflict,
+            "Нет свободных мест",
+            exception.Message),
         _ => (
             StatusCodes.Status500InternalServerError,
             "Внутренняя ошибка сервера",

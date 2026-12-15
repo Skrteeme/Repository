@@ -16,16 +16,16 @@ public class EventServiceFilteringTests
     public EventServiceFilteringTests()
     {
         // Набор событий с разными названиями и датами.
-        EventServiceTestData.CreateEvent(_service, "Конференция разработчиков", Base, Base.AddHours(8));
-        EventServiceTestData.CreateEvent(_service, "Встреча с командой", Base.AddDays(1), Base.AddDays(1).AddHours(1));
-        EventServiceTestData.CreateEvent(_service, "Конференция по безопасности", Base.AddDays(5), Base.AddDays(5).AddHours(4));
+        EventServiceTestData.CreateEvent(_service, "Мероприятие", Base, Base.AddHours(8));
+        EventServiceTestData.CreateEvent(_service, "Встреча", Base.AddDays(1), Base.AddDays(1).AddHours(1));
+        EventServiceTestData.CreateEvent(_service, "Мероприятие", Base.AddDays(5), Base.AddDays(5).AddHours(4));
         EventServiceTestData.CreateEvent(_service, "Отпуск", Base.AddDays(10), Base.AddDays(20));
     }
 
     [Theory]
-    [InlineData("конференция")]
-    [InlineData("КОНФЕРЕНЦИЯ")]
-    [InlineData("ференц")]
+    [InlineData("мероприятие")]
+    [InlineData("МЕРОПРИЯТИЕ")]
+    [InlineData("приятие")]
     public void GetAll_FilterByTitle_ReturnsCaseInsensitivePartialMatches(string title)
     {
         // Act
@@ -33,7 +33,7 @@ public class EventServiceFilteringTests
 
         // Assert
         Assert.Equal(2, result.TotalCount);
-        Assert.All(result.Items, item => Assert.Contains("конференция", item.Title, StringComparison.OrdinalIgnoreCase));
+        Assert.All(result.Items, item => Assert.Contains("мероприятие", item.Title, StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -114,7 +114,7 @@ public class EventServiceFilteringTests
         // Act
         var result = _service.GetAll(new EventFilter
         {
-            Title = "конференция",
+            Title = "мероприятие",
             From = from,
             To = to,
             PageSize = EventFilter.MaxPageSize
@@ -122,6 +122,6 @@ public class EventServiceFilteringTests
 
         // Assert
         Assert.Equal(1, result.TotalCount);
-        Assert.Equal("Конференция по безопасности", Assert.Single(result.Items).Title);
+        Assert.Equal("Мероприятие", Assert.Single(result.Items).Title);
     }
 }

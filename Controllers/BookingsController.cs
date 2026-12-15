@@ -30,6 +30,7 @@ public class BookingsController : ControllerBase
     [HttpPost("events/{id:guid}/book")]
     [ProducesResponseType(typeof(BookingInfo), StatusCodes.Status202Accepted)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Create(Guid id)
     {
         var booking = await _bookingService.CreateBookingAsync(id);

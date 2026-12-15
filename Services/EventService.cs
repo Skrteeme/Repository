@@ -82,6 +82,7 @@ public class EventService : IEventService
     public EventResponse Create(EventRequest request)
     {
         Validate(request);
+        ValidateTotalSeats(request);
 
         var entity = EventMapper.ToEntity(request, Guid.NewGuid());
 
@@ -125,6 +126,35 @@ public class EventService : IEventService
 
             _events.Remove(entity);
             return true;
+        }
+    }
+
+    public bool TryReserveSeats(Guid eventId, int count = 1)
+    {
+        lock (_lock)
+        {
+            var entity = _events.FirstOrDefault(e => e.Id == eventId);
+            return entity is not null && entity.TryReserveSeats(count);
+        }
+    }
+
+    public void ReleaseSeats(Guid eventId, int count = 1)
+    {
+        lock (_lock)
+        {
+            var entity = _events.FirstOrDefault(e => e.Id == eventId);
+            entity?.ReleaseSeats(count);
+        }
+    }
+
+    /// <summary>
+    /// Проверяет обязательное при создании поле <see cref="EventRequest.TotalSeats"/>.
+    /// </summary>
+    private static void ValidateTotalSeats(EventRequest request)
+    {
+        if (request.TotalSeats is null || request.TotalSeats <= 0)
+        {
+            throw new ValidationException("Поле TotalSeats обязательно и должно быть больше нуля.");
         }
     }
 

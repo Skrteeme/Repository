@@ -15,6 +15,9 @@ public class BookingService : IBookingService
     private readonly IEventService _eventService;
     private readonly InMemoryBookingStore _store;
 
+    // Защищает критическую секцию создания брони: проверку доступных мест и создание брони.
+    private readonly object _bookingLock = new();
+
     public BookingService(IEventService eventService, InMemoryBookingStore store)
     {
         _eventService = eventService;
@@ -23,17 +26,27 @@ public class BookingService : IBookingService
 
     public Task<BookingInfo> CreateBookingAsync(Guid eventId)
     {
-        // Бронь можно создать только для существующего события.
-        var eventEntity = _eventService.GetById(eventId);
-        if (eventEntity is null)
+        // Критическая секция: только один поток одновременно проверяет места и создаёт бронь,
+        // поэтому количество броней не может превысить количество мест.
+        lock (_bookingLock)
         {
-            throw new NotFoundException($"Событие с id '{eventId}' не найдено.");
+            // Бронь можно создать только для существующего события.
+            if (_eventService.GetById(eventId) is null)
+            {
+                throw new NotFoundException($"Событие с id '{eventId}' не найдено.");
+            }
+
+            // Проверка и резервирование места выполняются как единая атомарная операция.
+            if (!_eventService.TryReserveSeats(eventId))
+            {
+                throw new NoAvailableSeatsException("No available seats for this event");
+            }
+
+            var booking = Booking.CreatePending(eventId);
+            _store.Add(booking);
+
+            return Task.FromResult(BookingMapper.ToInfo(booking));
         }
-
-        var booking = Booking.CreatePending(eventId);
-        _store.Add(booking);
-
-        return Task.FromResult(BookingMapper.ToInfo(booking));
     }
 
     public Task<BookingInfo?> GetBookingByIdAsync(Guid bookingId)

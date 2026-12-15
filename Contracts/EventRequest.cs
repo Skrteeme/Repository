@@ -30,6 +30,11 @@ public class EventRequest : IValidatableObject
     [Required(ErrorMessage = "Поле EndAt обязательно.")]
     public DateTime? EndAt { get; set; }
 
+    /// <summary>
+    /// Общее количество мест на событии (обязательное при создании, должно быть больше нуля).
+    /// </summary>
+    public int? TotalSeats { get; set; }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         // Проверка выполняется только когда оба поля присутствуют (остальные случаи обрабатывает [Required]).

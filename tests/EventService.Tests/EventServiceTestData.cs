@@ -13,12 +13,13 @@ internal static class EventServiceTestData
     /// </summary>
     public static readonly DateTime BaseDate = new(2026, 1, 1, 10, 0, 0, DateTimeKind.Utc);
 
-    public static EventRequest Request(string title, DateTime startAt, DateTime endAt) =>
+    public static EventRequest Request(string title, DateTime startAt, DateTime endAt, int totalSeats = 100) =>
         new()
         {
             Title = title,
             StartAt = startAt,
-            EndAt = endAt
+            EndAt = endAt,
+            TotalSeats = totalSeats
         };
 
     public static EventResponse CreateEvent(EventService service, string title, DateTime startAt, DateTime endAt) =>
